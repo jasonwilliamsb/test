@@ -1,1 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Somfy Protect</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#f5f7fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,.08);
+    text-align:center;
+}
+
+h1{
+    color:#ff9800;
+}
+
+.logo{
+    font-size:5rem;
+    margin-bottom:20px;
+}
+
+.button{
+    display:inline-block;
+    background:#ff9800;
+    color:white;
+    text-decoration:none;
+    padding:15px 25px;
+    border-radius:10px;
+    margin:10px;
+    font-weight:bold;
+}
+
+.button:hover{
+    background:#e68900;
+}
+
+.info{
+    margin-top:25px;
+    color:#666;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="logo">🏠</div>
+
+        <h1>Somfy Protect</h1>
+
+        <p>
+            Accès rapide à votre système de sécurité.
+        </p>
+
+        <a
+            class="button"
+            href="https://protect.somfy.com"
+            target="_blank">
+            Ouvrir Somfy Protect
+        </a>
+
+        <br>
+
+        <button
+            class="button"
+            onclick="ouvrirApp()">
+            Ouvrir l'application
+        </button>
+
+        <div class="info">
+            Si l'application Somfy Protect est installée,
+            votre téléphone tentera de l'ouvrir.
+            Sinon le site web sera utilisé.
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function ouvrirApp(){
+
+    const start = Date.now();
+
+    window.location.href = "somfyprotect://";
+
+    setTimeout(function(){
+
+        if(Date.now() - start < 2500){
+
+            window.open(
+                "https://protect.somfy.com",
+                "_blank"
+            );
+
+        }
+
+    },1500);
+
+}
+
+</script>
+
+</body>
+</html>
 
