@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Personnel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Segoe UI, Arial, sans-serif;
+            background: #f5f7fb;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0078d4, #005ea6);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all .25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            margin-bottom: 10px;
+            color: #0078d4;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+        }
+
+        .status {
+            margin-top: 30px;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e8f3ff;
+            color: #0078d4;
+            padding: 6px 12px;
+            border-radius: 999px;
+            margin: 5px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🚀 Dashboard Personnel</h1>
+    <p>Accès centralisé à vos outils et données</p>
+</header>
+
+<div class="container">
+
+    <div class="grid">
+
+        <a class="card" href="pages/excel.html">
+            <div class="icon">📊</div>
+            <h2>Excel OneDrive</h2>
+            <p>
+                Consultation du fichier Excel hébergé dans OneDrive,
+                filtrage des données et tableaux interactifs.
+            </p>
+        </a>
+
+        <a class="card" href="pages/entreprise.html">
+            <div class="icon">🏢</div>
+            <h2>Entreprises</h2>
+            <p>
+                Recherche SIREN/SIRET et consultation des informations
+                officielles des entreprises françaises.
+            </p>
+        </a>
+
+        <a class="card" href="pages/meteo.html">
+            <div class="icon">🌤️</div>
+            <h2>Météo</h2>
+            <p>
+                Conditions actuelles, prévisions et informations météo.
+            </p>
+        </a>
+
+        <a class="card" href="pages/somfy.html">
+            <div class="icon">🏠</div>
+            <h2>Somfy Protect</h2>
+            <p>
+                Accès rapide à Somfy Protect depuis votre mobile.
+            </p>
+        </a>
+
+    </div>
+
+    <div class="status">
+        <h2>Modules disponibles</h2>
+
+        <div style="margin-top:15px;">
+            <span class="badge">Excel OneDrive</span>
+            <span class="badge">API Entreprise</span>
+            <span class="badge">Météo</span>
+            <span class="badge">Somfy Protect</span>
+        </div>
+
+        <p style="margin-top:20px;color:#666;">
+            Cette page sert de portail principal. Chaque module est isolé
+            dans son propre fichier afin d'améliorer les performances et
+            faciliter la maintenance.
+        </p>
+    </div>
+
+</div>
+
+<footer>
+    Dashboard personnel v1.0
+</footer>
+
+</body>
+</html>
