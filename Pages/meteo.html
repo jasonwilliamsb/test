@@ -1,1 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Météo</title>
+
+<style>
+
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    background:#f5f7fb;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+h1{
+    color:#0078d4;
+    margin-top:0;
+}
+
+.search{
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button{
+    background:#0078d4;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:12px 18px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#005ea6;
+}
+
+.weather{
+    display:none;
+    margin-top:20px;
+}
+
+.metric{
+    font-size:1.1rem;
+    margin-bottom:10px;
+}
+
+.temp{
+    font-size:3rem;
+    color:#0078d4;
+    font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🌤️ Météo</h1>
+
+        <div class="search">
+            <input
+                id="ville"
+                placeholder="Exemple : Rouen">
+            <button onclick="chargerMeteo()">
+                Rechercher
+            </button>
+        </div>
+
+        <button onclick="maPosition()">
+            📍 Utiliser ma position
+        </button>
+
+        <div id="resultat" class="weather">
+
+            <div class="temp" id="temperature"></div>
+
+            <div class="metric">
+                💨 Vent :
+                <span id="vent"></span>
+                km/h
+            </div>
+
+            <div class="metric">
+                🌍 Localisation :
+                <span id="localisation"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+async function chargerMeteo(){
+
+    const ville =
+        document.getElementById("ville").value.trim();
+
+    if(!ville){
+        alert("Saisissez une ville");
+        return;
+    }
+
+    const geo =
+    await fetch(
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(ville)}&count=1&language=fr&format=json\`
+    );
+
+    const geoData = await geo.json();
+
+    if(!geoData.results){
+        alert("Ville introuvable");
+        return;
+    }
+
+    const latitude = geoData.results[0].latitude;
+    const longitude = geoData.results[0].longitude;
+
+    afficherMeteo(
+        latitude,
+        longitude,
+        geoData.results[0].name
+    );
+
+}
+
+async function afficherMeteo(lat, lon, ville){
+
+    const response =
+        await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current\_weather=true\`
+        );
+
+    const data = await response.json();
+
+    const meteo = data.current_weather;
+
+    document.getElementById("temperature")
+        .innerHTML =
+        meteo.temperature + "°C";
+
+    document.getElementById("vent")
+        .innerHTML =
+        meteo.windspeed;
+
+    document.getElementById("localisation")
+        .innerHTML =
+        ville;
+
+    document.getElementById("resultat")
+        .style.display = "block";
+}
+
+function maPosition(){
+
+    navigator.geolocation.getCurrentPosition(
+        function(position){
+
+            afficherMeteo(
+                position.coords.latitude,
+                position.coords.longitude,
+                "Votre position"
+            );
+
+        },
+        function(){
+
+            alert(
+                "Impossible de récupérer votre position."
+            );
+
+        }
+    );
+
+}
+
+</script>
+
+</body>
+</html>
 
